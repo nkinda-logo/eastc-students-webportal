@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EASTCSO – Students Organization Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green:    #1B6B3A;
+      --gold:     #D4A017;
+      --cream:    #F7F4EE;
+      --charcoal: #1A1A2E;
+      --slate:    #4A5568;
+      --light:    #E8F5EE;
+      --white:    #FFFFFF;
+      --red:      #C0392B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--green);
+      color: var(--white);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-badge {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 0.75rem;
+      color: var(--charcoal);
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .logo-text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; }
+    .logo-sub  { font-size: 0.7rem; opacity: 0.75; font-weight: 400; }
+
+    nav { display: flex; gap: 0.25rem; }
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    nav a:hover { background: rgba(255,255,255,0.15); color: var(--white); }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); margin: 5px 0; transition: 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #0d3d20 100%);
+      color: var(--white);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; margin: auto; }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero p { font-size: 1.1rem; opacity: 0.85; max-width: 520px; margin: 0 auto 2rem; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-gold     { background: var(--gold); color: var(--charcoal); }
+    .btn-gold:hover { background: #e6b020; transform: translateY(-1px); }
+    .btn-outline  { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+    .btn-green    { background: var(--green); color: var(--white); }
+    .btn-green:hover { background: #155230; transform: translateY(-1px); }
+    .btn-danger   { background: var(--red); color: var(--white); }
+    .btn-danger:hover { background: #a93226; }
+    .btn-sm { padding: 0.45rem 1rem; font-size: 0.82rem; }
+
+    /* ── GRID LAYOUT ── */
+    .page-wrapper { max-width: 1200px; margin: auto; padding: 0 1.5rem; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+    }
+
+    /* ── SECTION LABELS ── */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+    .divider {
+      width: 48px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-text p { color: var(--slate); margin-bottom: 1rem; }
+    .about-list { list-style: none; margin-top: 0.5rem; }
+    .about-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f0ede6;
+      color: var(--slate);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .about-list li::before { content: '✦'; color: var(--gold); font-size: 0.75rem; margin-top: 3px; flex-shrink: 0; }
+
+    /* ── EVENTS ── */
+    .events-list { list-style: none; }
+    .event-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0ede6;
+      align-items: start;
+    }
+    .event-date {
+      background: var(--green);
+      color: var(--white);
+      border-radius: 8px;
+      text-align: center;
+      padding: 0.4rem;
+      font-family: 'Outfit', sans-serif;
+    }
+    .event-date .day { font-size: 1.4rem; font-weight: 900; line-height: 1; }
+    .event-date .mon { font-size: 0.6rem; text-transform: uppercase; opacity: 0.85; }
+    .event-title { font-weight: 600; font-size: 0.95rem; }
+    .event-meta  { font-size: 0.8rem; color: var(--slate); margin-top: 0.2rem; }
+
+    /* ── LEADERS TABLE ── */
+    .leaders-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .leaders-table th {
+      background: var(--green);
+      color: var(--white);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .leaders-table td { padding: 0.65rem 1rem; border-bottom: 1px solid #f0ede6; color: var(--slate); }
+    .leaders-table tr:hover td { background: var(--light); }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge-green { background: var(--light); color: var(--green); }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    /* Announcements */
+    .announce-list { list-style: none; }
+    .announce-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #f0ede6;
+    }
+    .announce-item:last-child { border: none; }
+    .announce-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .announce-text { font-size: 0.88rem; color: var(--charcoal); margin-top: 0.2rem; font-weight: 500; }
+    .announce-date { font-size: 0.75rem; color: var(--slate); }
+
+    /* Quick links */
+    .quick-links { list-style: none; }
+    .quick-links li a {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 0;
+      color: var(--green);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-bottom: 1px solid #f0ede6;
+      transition: gap 0.2s;
+    }
+    .quick-links li a:hover { gap: 0.75rem; }
+    .quick-links li a::before { content: '→'; font-weight: 700; }
+
+    /* ── SERVICES ── */
+    .services-section { padding: 3rem 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border-top: 4px solid var(--green);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    .service-card:hover { transform: translateY(-3px); }
+    .service-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .service-card h3 { font-family: 'Outfit', sans-serif; font-weight: 700; margin-bottom: 0.4rem; }
+    .service-card p  { font-size: 0.85rem; color: var(--slate); }
+
+    /* ── CRUD SECTION ── */
+    .crud-section { padding: 3rem 0; }
+    .crud-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .crud-tab {
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      background: var(--white);
+      color: var(--slate);
+    }
+    .crud-tab.active { background: var(--green); color: var(--white); }
+    .crud-tab:hover:not(.active) { border-color: var(--green); color: var(--green); }
+
+    .crud-panel { display: none; }
+    .crud-panel.active { display: block; }
+
+    /* Form styles */
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--charcoal); }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      transition: border-color 0.2s;
+      background: var(--white);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(27,107,58,0.1);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Members table in CRUD */
+    .members-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .members-table th {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+    .members-table td { padding: 0.6rem 1rem; border-bottom: 1px solid #f0ede6; }
+    .members-table tr:hover td { background: var(--light); }
+    .action-btns { display: flex; gap: 0.4rem; }
+
+    /* Notification */
+    .notification {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      background: var(--green);
+      color: var(--white);
+      padding: 0.9rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 999;
+    }
+    .notification.show { transform: translateY(0); opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.75);
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand .logo-text { font-size: 1.15rem; color: var(--white); }
+    .footer-brand p { font-size: 0.85rem; margin-top: 0.75rem; line-height: 1.7; }
+    footer h4 { color: var(--white); font-family: 'Outfit', sans-serif; font-weight: 700; margin-bottom: 1rem; font-size: 0.95rem; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1rem;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--green); padding: 1rem; }
+      nav.open { display: flex; }
+      .hamburger { display: block; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; }
+      .leaders-table { font-size: 0.78rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-badge">EAST<br>CSO</div>
+      <div>
+        <div class="logo-text">EASTCSO</div>
+        <div class="logo-sub">Students Organization Portal</div>
+      </div>
+    </div>
+    <nav id="main-nav">
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="#leaders">Leaders</a>
+      <a href="#services">Services</a>
+      <a href="#members">Members</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 2005 · Dar es Salaam</div>
+    <h1>Empowering EASTC Students, Together</h1>
+    <p>Your central hub for events, announcements, leadership, and student services at the Eastern Africa Statistical Training Centre.</p>
+    <div class="hero-btns">
+      <a href="#members" class="btn btn-gold">Join the Community</a>
+      <a href="#events" class="btn btn-outline">Upcoming Events</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MAIN GRID ═══════════════ -->
+<div class="page-wrapper">
+  <div class="grid-main">
+
+    <!-- LEFT (2fr) -->
+    <main>
+
+      <!-- ABOUT -->
+      <section id="about" class="card">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">About EASTCSO</h2>
+        <div class="divider"></div>
+        <div class="about-text">
+          <p>The EASTC Students Organization (EASTCSO) is the official representative body for all students enrolled at the Eastern Africa Statistical Training Centre. We bridge the gap between students and administration, ensuring that every student's voice is heard and their welfare is prioritised.</p>
+          <p>Our organization champions academic excellence, social responsibility, and leadership development. We organize events, manage student welfare services, and advocate for policies that improve campus life.</p>
+        </div>
+        <ul class="about-list">
+          <li>Represent all registered EASTC students in academic and administrative matters</li>
+          <li>Organize cultural, academic, and social events throughout the academic year</li>
+          <li>Coordinate student welfare services including counselling and financial aid</li>
+          <li>Maintain transparent communication between students and management</li>
+          <li>Foster leadership skills and professional development among members</li>
+        </ul>
+      </section>
+
+      <!-- EVENTS -->
+      <section id="events" class="card">
+        <div class="section-label">What's Coming</div>
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="divider"></div>
+        <ul class="events-list">
+          <li class="event-item">
+            <div class="event-date"><div class="day">28</div><div class="mon">Jun</div></div>
+            <div>
+              <div class="event-title">Annual Sports Day 2026</div>
+              <div class="event-meta">📍 EASTC Sports Grounds · 8:00 AM – 5:00 PM</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date"><div class="day">04</div><div class="mon">Jul</div></div>
+            <div>
+              <div class="event-title">Project Presentations – Web Design</div>
+              <div class="event-meta">📍 ICT Lab, Block B · 9:00 AM – 1:00 PM</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date"><div class="day">12</div><div class="mon">Jul</div></div>
+            <div>
+              <div class="event-title">Leadership Workshop & Career Talks</div>
+              <div class="event-meta">📍 Main Auditorium · 10:00 AM – 3:00 PM</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date"><div class="day">20</div><div class="mon">Jul</div></div>
+            <div>
+              <div class="event-title">Cultural Night & Awards Ceremony</div>
+              <div class="event-meta">📍 EASTC Hall · 6:00 PM – 10:00 PM</div>
+            </div>
+          </li>
+          <li class="event-item">
+            <div class="event-date"><div class="day">01</div><div class="mon">Aug</div></div>
+            <div>
+              <div class="event-title">Semester II Orientation for New Students</div>
+              <div class="event-meta">📍 Lecture Hall 1 · 8:00 AM – 12:00 PM</div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- LEADERS TABLE -->
+      <section id="leaders" class="card">
+        <div class="section-label">Governance</div>
+        <h2 class="section-title">Student Leadership 2025/2026</h2>
+        <div class="divider"></div>
+        <div style="overflow-x:auto;">
+          <table class="leaders-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Position</th>
+                <th>Programme</th>
+                <th>Year</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Amina Juma Msangi</td><td>President</td><td>BSc. Statistics</td><td>3</td><td><span class="badge badge-green">Active</span></td></tr>
+              <tr><td>2</td><td>David Mwangi Kariuki</td><td>Vice President</td><td>BSc. Data Science</td><td>3</td><td><span class="badge badge-green">Active</span></td></tr>
+              <tr><td>3</td><td>Fatuma Saidi Haji</td><td>Secretary General</td><td>Dip. Population Studies</td><td>2</td><td><span class="badge badge-green">Active</span></td></tr>
+              <tr><td>4</td><td>Peter Odhiambo Otieno</td><td>Finance Secretary</td><td>BSc. Economics</td><td>2</td><td><span class="badge badge-green">Active</span></td></tr>
+              <tr><td>5</td><td>Grace Nakimuli Ssebunya</td><td>Academic Officer</td><td>BSc. Statistics</td><td>3</td><td><span class="badge badge-green">Active</span></td></tr>
+              <tr><td>6</td><td>Emmanuel Kwame Asante</td><td>Welfare Officer</td><td>BSc. Data Science</td><td>2</td><td><span class="badge badge-green">Active</span></td></tr>
+              <tr><td>7</td><td>Zubeda Hamisi Ally</td><td>Sports & Culture</td><td>Cert. Demography</td><td>1</td><td><span class="badge badge-green">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR (1fr) -->
+    <aside class="sidebar">
+
+      <!-- Announcements -->
+      <div class="card">
+        <div class="section-label">Notice Board</div>
+        <h3 class="section-title" style="font-size:1.2rem;">Announcements</h3>
+        <div class="divider"></div>
+        <ul class="announce-list">
+          <li class="announce-item">
+            <div class="announce-tag">Academic</div>
+            <div class="announce-text">Semester II examination timetable is now available on Moodle.</div>
+            <div class="announce-date">June 24, 2026</div>
+          </li>
+          <li class="announce-item">
+            <div class="announce-tag">Welfare</div>
+            <div class="announce-text">HESLB loan disbursement for Q3 expected by 30 June. Check your registered account.</div>
+            <div class="announce-date">June 22, 2026</div>
+          </li>
+          <li class="announce-item">
+            <div class="announce-tag">Events</div>
+            <div class="announce-text">Registration for Sports Day closes 27 June. Submit your form to the SO office.</div>
+            <div class="announce-date">June 20, 2026</div>
+          </li>
+          <li class="announce-item">
+            <div class="announce-tag">Library</div>
+            <div class="announce-text">Library extended hours (7 AM – 10 PM) now in effect through July.</div>
+            <div class="announce-date">June 18, 2026</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="card">
+        <div class="section-label">Navigate</div>
+        <h3 class="section-title" style="font-size:1.2rem;">Quick Links</h3>
+        <div class="divider"></div>
+        <ul class="quick-links">
+          <li><a href="https://www.eastc.ac.tz" target="_blank">EASTC Official Website</a></li>
+          <li><a href="#events">Events Calendar</a></li>
+          <li><a href="#leaders">Student Leadership</a></li>
+          <li><a href="#services">Student Services</a></li>
+          <li><a href="#members">Member Registration</a></li>
+          <li><a href="#contact">Contact the SO Office</a></li>
+        </ul>
+      </div>
+
+      <!-- Stats -->
+      <div class="card" style="background: var(--green); color: var(--white);">
+        <div class="section-label" style="color:var(--gold);">By The Numbers</div>
+        <h3 style="font-family:'Outfit',sans-serif; font-size:1.1rem; margin-bottom:1rem; color:var(--white);">EASTCSO at a Glance</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div style="text-align:center;">
+            <div style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:var(--gold);">420+</div>
+            <div style="font-size:0.78rem; opacity:0.85;">Registered Students</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:var(--gold);">12</div>
+            <div style="font-size:0.78rem; opacity:0.85;">Programmes</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:var(--gold);">20+</div>
+            <div style="font-size:0.78rem; opacity:0.85;">Annual Events</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:var(--gold);">7</div>
+            <div style="font-size:0.78rem; opacity:0.85;">Clubs & Societies</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services" style="background: var(--light); padding: 3rem 0;">
+  <div class="page-wrapper">
+    <div style="text-align:center; margin-bottom:2rem;">
+      <div class="section-label" style="text-align:center;">What We Offer</div>
+      <h2 class="section-title" style="font-size:2rem;">Student Services</h2>
+      <div class="divider" style="margin: 0 auto 0;"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <h3>Academic Support</h3>
+        <p>Peer tutoring, study groups, and academic counselling to help you succeed in your studies.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💰</div>
+        <h3>Financial Aid Info</h3>
+        <p>Guidance on HESLB applications, emergency funds, and scholarship opportunities available to students.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <h3>Health & Welfare</h3>
+        <p>Referrals to campus health services, mental health support, and student welfare assistance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚽</div>
+        <h3>Sports & Recreation</h3>
+        <p>Organize and participate in football, volleyball, athletics, and other campus sporting activities.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎭</div>
+        <h3>Culture & Arts</h3>
+        <p>Drama club, music, poetry, and cultural events that celebrate diverse student backgrounds.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <h3>Career Development</h3>
+        <p>CV workshops, internship placements, and networking opportunities with industry partners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CRUD – MEMBER MANAGEMENT ═══════════════ -->
+<section id="members" style="padding: 3rem 0;">
+  <div class="page-wrapper">
+    <div class="section-label">Member Directory</div>
+    <h2 class="section-title">Student Member Management</h2>
+    <div class="divider"></div>
+
+    <div class="crud-tabs">
+      <button class="crud-tab active" onclick="showTab('tab-add')">➕ Add Member</button>
+      <button class="crud-tab" onclick="showTab('tab-list')">📋 View Members</button>
+      <button class="crud-tab" onclick="showTab('tab-search')">🔍 Search</button>
+    </div>
+
+    <!-- ADD MEMBER -->
+    <div id="tab-add" class="crud-panel active">
+      <div class="card">
+        <h3 style="font-family:'Outfit',sans-serif; font-weight:700; margin-bottom:1.5rem;">Register New Member</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" placeholder="e.g. Amina">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name *</label>
+            <input type="text" id="lname" placeholder="e.g. Juma">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg">Registration Number *</label>
+            <input type="text" id="reg" placeholder="e.g. EASTC/2026/001">
+          </div>
+          <div class="form-group">
+            <label for="programme">Programme *</label>
+            <select id="programme">
+              <option value="">Select programme…</option>
+              <option>BSc. Statistics</option>
+              <option>BSc. Data Science</option>
+              <option>BSc. Economics</option>
+              <option>Dip. Population Studies</option>
+              <option>Dip. Demography</option>
+              <option>Cert. Demography</option>
+              <option>MSc. Statistics</option>
+              <option>MA. Development Studies</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="year">Year of Study *</label>
+            <select id="year">
+              <option value="">Select year…</option>
+              <option value="1">Year 1</option>
+              <option value="2">Year 2</option>
+              <option value="3">Year 3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="student@eastc.ac.tz">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="interests">Interests / Clubs (optional)</label>
+          <textarea id="interests" placeholder="e.g. Football, Drama Club, Statistics Society…"></textarea>
+        </div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="addMember()">Register Member</button>
+          <button class="btn btn-outline" style="color:var(--slate); border-color:#d1d5db;" onclick="clearForm()">Clear Form</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW / EDIT / DELETE -->
+    <div id="tab-list" class="crud-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+          <h3 style="font-family:'Outfit',sans-serif; font-weight:700;">All Members (<span id="member-count">0</span>)</h3>
+          <button class="btn btn-green btn-sm" onclick="showTab('tab-add')">+ Add New</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="members-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Reg. No.</th>
+                <th>Programme</th>
+                <th>Year</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="members-tbody">
+              <tr><td colspan="6" style="text-align:center; color:var(--slate); padding:2rem;">No members registered yet. Use the Add Member tab.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div id="tab-search" class="crud-panel">
+      <div class="card">
+        <h3 style="font-family:'Outfit',sans-serif; font-weight:700; margin-bottom:1rem;">Search Members</h3>
+        <div style="display:flex; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+          <input type="text" id="search-input" placeholder="Search by name or reg. number…" style="flex:1; min-width:200px;">
+          <button class="btn btn-green" onclick="searchMembers()">Search</button>
+          <button class="btn btn-outline" style="color:var(--slate); border-color:#d1d5db;" onclick="clearSearch()">Clear</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="members-table">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Reg. No.</th><th>Programme</th><th>Year</th></tr>
+            </thead>
+            <tbody id="search-results">
+              <tr><td colspan="5" style="text-align:center; color:var(--slate); padding:2rem;">Enter a search term above.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EDIT MODAL ═══════════════ -->
+<div id="edit-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:200; align-items:center; justify-content:center; padding:1rem;">
+  <div class="card" style="max-width:560px; width:100%; margin:0; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <h3 style="font-family:'Outfit',sans-serif; font-weight:700;">Edit Member</h3>
+      <button onclick="closeModal()" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--slate);">✕</button>
+    </div>
+    <input type="hidden" id="edit-id">
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" id="edit-fname"></div>
+      <div class="form-group"><label>Last Name</label><input type="text" id="edit-lname"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Reg. Number</label><input type="text" id="edit-reg"></div>
+      <div class="form-group">
+        <label>Programme</label>
+        <select id="edit-programme">
+          <option>BSc. Statistics</option>
+          <option>BSc. Data Science</option>
+          <option>BSc. Economics</option>
+          <option>Dip. Population Studies</option>
+          <option>Dip. Demography</option>
+          <option>Cert. Demography</option>
+          <option>MSc. Statistics</option>
+          <option>MA. Development Studies</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Year</label>
+      <select id="edit-year">
+        <option value="1">Year 1</option>
+        <option value="2">Year 2</option>
+        <option value="3">Year 3</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="edit-email">
+    </div>
+    <div style="display:flex; gap:1rem;">
+      <button class="btn btn-green" onclick="saveEdit()">Save Changes</button>
+      <button class="btn" style="background:#f3f4f6; color:var(--slate);" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" style="background: var(--charcoal); color:var(--white); padding: 3rem 0;">
+  <div class="page-wrapper">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start;">
+      <div>
+        <div class="section-label" style="color:var(--gold);">Get In Touch</div>
+        <h2 class="section-title" style="color:var(--white);">Contact the SO Office</h2>
+        <div class="divider"></div>
+        <p style="color:rgba(255,255,255,0.75); margin-bottom:1.5rem;">Have a question, suggestion, or concern? Reach out to the EASTCSO office and a representative will get back to you within 48 hours.</p>
+        <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.9rem; color:rgba(255,255,255,0.7);">
+          <div>📍 EASTCSO Office, Block A, EASTC Campus, Dar es Salaam</div>
+          <div>📞 +255 22 277 3001</div>
+          <div>✉️ students@eastc.ac.tz</div>
+          <div>🕐 Mon–Fri, 8:00 AM – 4:30 PM</div>
+        </div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label style="color:rgba(255,255,255,0.85);">Your Name</label>
+          <input type="text" id="contact-name" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label style="color:rgba(255,255,255,0.85);">Email Address</label>
+          <input type="email" id="contact-email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label style="color:rgba(255,255,255,0.85);">Subject</label>
+          <select id="contact-subject">
+            <option>General Inquiry</option>
+            <option>Academic Concern</option>
+            <option>Event Registration</option>
+            <option>Welfare Support</option>
+            <option>Complaint</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label style="color:rgba(255,255,255,0.85);">Message</label>
+          <textarea id="contact-message" placeholder="Write your message here…"></textarea>
+        </div>
+        <button class="btn btn-gold" onclick="sendContact()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-badge" style="width:36px;height:36px;font-size:0.65rem;">EAST<br>CSO</div>
+        <div class="logo-text">EASTCSO</div>
+      </div>
+      <p>The official student body of the Eastern Africa Statistical Training Centre, committed to fostering academic excellence, student welfare, and leadership development.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About EASTCSO</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#leaders">Leadership</a></li>
+        <li><a href="#services">Student Services</a></li>
+        <li><a href="#members">Member Directory</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul class="footer-links">
+        <li><a href="https://www.eastc.ac.tz" target="_blank">EASTC Website</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Academic Calendar</a></li>
+        <li><a href="#">HESLB Portal</a></li>
+        <li><a href="#">Moodle LMS</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EASTC Students Organization. All rights reserved.</span>
+    <span>Eastern Africa Statistical Training Centre · Dar es Salaam, Tanzania</span>
+  </div>
+</footer>
+
+<!-- ═══════════════ NOTIFICATION ═══════════════ -->
+<div class="notification" id="notification"></div>
+
+<script>
+  // ── NAVIGATION ──
+  function toggleNav() {
+    document.getElementById('main-nav').classList.toggle('open');
+  }
+
+  // ── TABS ──
+  function showTab(id) {
+    document.querySelectorAll('.crud-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.crud-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const idx = ['tab-add','tab-list','tab-search'].indexOf(id);
+    document.querySelectorAll('.crud-tab')[idx].classList.add('active');
+    if (id === 'tab-list') renderTable();
+  }
+
+  // ── IN-MEMORY STORE ──
+  let members = [];
+  let nextId = 1;
+
+  // ── NOTIFY ──
+  function notify(msg, error = false) {
+    const n = document.getElementById('notification');
+    n.textContent = msg;
+    n.style.background = error ? 'var(--red)' : 'var(--green)';
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 3200);
+  }
+
+  // ── ADD ──
+  function addMember() {
+    const fname   = document.getElementById('fname').value.trim();
+    const lname   = document.getElementById('lname').value.trim();
+    const reg     = document.getElementById('reg').value.trim();
+    const prog    = document.getElementById('programme').value;
+    const year    = document.getElementById('year').value;
+    const email   = document.getElementById('email').value.trim();
+    const interests = document.getElementById('interests').value.trim();
+
+    if (!fname || !lname || !reg || !prog || !year) {
+      notify('Please fill in all required fields (*).', true); return;
+    }
+    if (members.find(m => m.reg === reg)) {
+      notify('A member with this registration number already exists.', true); return;
+    }
+
+    members.push({ id: nextId++, fname, lname, reg, prog, year, email, interests });
+    notify(`✓ ${fname} ${lname} registered successfully!`);
+    clearForm();
+    showTab('tab-list');
+  }
+
+  function clearForm() {
+    ['fname','lname','reg','email','interests'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('programme').value = '';
+    document.getElementById('year').value = '';
+  }
+
+  // ── RENDER TABLE ──
+  function renderTable(data) {
+    const list = data || members;
+    const tbody = document.getElementById('members-tbody');
+    document.getElementById('member-count').textContent = members.length;
+
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--slate); padding:2rem;">No members found.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = list.map((m, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${m.fname} ${m.lname}</strong></td>
+        <td>${m.reg}</td>
+        <td>${m.prog}</td>
+        <td>Year ${m.year}</td>
+        <td>
+          <div class="action-btns">
+            <button class="btn btn-green btn-sm" onclick="editMember(${m.id})">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteMember(${m.id})">Delete</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // ── DELETE ──
+  function deleteMember(id) {
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    if (confirm(`Delete ${m.fname} ${m.lname} from the member list?`)) {
+      members = members.filter(x => x.id !== id);
+      notify(`${m.fname} ${m.lname} has been removed.`);
+      renderTable();
+    }
+  }
+
+  // ── EDIT MODAL ──
+  function editMember(id) {
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    document.getElementById('edit-id').value        = id;
+    document.getElementById('edit-fname').value     = m.fname;
+    document.getElementById('edit-lname').value     = m.lname;
+    document.getElementById('edit-reg').value       = m.reg;
+    document.getElementById('edit-programme').value = m.prog;
+    document.getElementById('edit-year').value      = m.year;
+    document.getElementById('edit-email').value     = m.email;
+    document.getElementById('edit-modal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('edit-modal').style.display = 'none';
+  }
+
+  function saveEdit() {
+    const id    = parseInt(document.getElementById('edit-id').value);
+    const fname = document.getElementById('edit-fname').value.trim();
+    const lname = document.getElementById('edit-lname').value.trim();
+    const reg   = document.getElementById('edit-reg').value.trim();
+    const prog  = document.getElementById('edit-programme').value;
+    const year  = document.getElementById('edit-year').value;
+    const email = document.getElementById('edit-email').value.trim();
+
+    if (!fname || !lname || !reg) { notify('Name and registration number are required.', true); return; }
+
+    const idx = members.findIndex(x => x.id === id);
+    if (idx !== -1) {
+      members[idx] = { ...members[idx], fname, lname, reg, prog, year, email };
+    }
+    closeModal();
+    renderTable();
+    notify(`✓ ${fname} ${lname}'s details updated.`);
+  }
+
+  // ── SEARCH ──
+  function searchMembers() {
+    const q = document.getElementById('search-input').value.trim().toLowerCase();
+    if (!q) { notify('Enter a search term to continue.', true); return; }
+
+    const results = members.filter(m =>
+      `${m.fname} ${m.lname}`.toLowerCase().includes(q) ||
+      m.reg.toLowerCase().includes(q)
+    );
+
+    const tbody = document.getElementById('search-results');
+    if (!results.length) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--slate);padding:2rem;">No members match "${q}".</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = results.map((m, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${m.fname} ${m.lname}</strong></td>
+        <td>${m.reg}</td>
+        <td>${m.prog}</td>
+        <td>Year ${m.year}</td>
+      </tr>
+    `).join('');
+  }
+
+  function clearSearch() {
+    document.getElementById('search-input').value = '';
+    document.getElementById('search-results').innerHTML =
+      '<tr><td colspan="5" style="text-align:center;color:var(--slate);padding:2rem;">Enter a search term above.</td></tr>';
+  }
+
+  // ── CONTACT ──
+  function sendContact() {
+    const name    = document.getElementById('contact-name').value.trim();
+    const email   = document.getElementById('contact-email').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
+    if (!name || !email || !message) { notify('Please fill in name, email, and message.', true); return; }
+    notify(`✓ Message sent! We'll get back to you within 48 hours.`);
+    ['contact-name','contact-email','contact-message'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('edit-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
